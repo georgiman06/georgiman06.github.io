@@ -18,7 +18,7 @@ export const siteConfig = {
     "description": "Selected work in data engineering, computer vision, analytics and development."
   },
   "assets": {
-    "portrait": "/portrait-cutout.webp",
+    "portrait": "/portrait-refined.webp",
     "portraitAlt": "Portrait of Georgi Manianchira",
     "model": "",
     "resume": "/Georgi-Manianchira-Resume.pdf"

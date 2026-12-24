@@ -6,7 +6,7 @@
 .mono{font:500 clamp(10px,.8vw,12px)/1.55 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic}
 .story{position:relative}.mast{position:absolute;top:var(--pad);left:var(--pad);display:flex;align-items:center;gap:11px;font-weight:bold;z-index:8}.mark{width:19px;height:19px;background:repeating-conic-gradient(currentColor 0 25%,transparent 0 50%) 0 0/8px 8px;border-bottom:3px solid var(--mint)}
 .frame{position:relative;height:100svh;min-height:380px;overflow:hidden}.nameplate{position:absolute;inset:43% 3% auto;transform:translateY(-50%);display:flex;justify-content:space-between;align-items:center;line-height:1;text-transform:uppercase;font-family:var(--display);font-size:clamp(36px,11.8vw,230px);letter-spacing:-.05em}.nameplate span:last-child{color:transparent;-webkit-text-stroke:clamp(1px,.13vw,3px) var(--ink)}
-.portrait{position:absolute;left:50%;bottom:0;height:min(83%,62vw);width:auto;max-width:none;aspect-ratio:612/757;transform:translateX(-50%);touch-action:pan-y}
+.portrait{position:absolute;left:50%;bottom:0;height:min(83%,62vw);width:auto;max-width:none;transform:translateX(-50%);pointer-events:none}
 .corner{position:absolute;bottom:var(--pad);z-index:2}.left{left:var(--pad)}.right{right:var(--pad);text-align:right}.corner.serif,.corner h2{font-size:clamp(22px,2.3vw,45px);line-height:1.06}.closing .left a{font-size:clamp(14px,1.1vw,19px)}.closing h2{margin-bottom:10px}.scrollHint{margin-top:14px}.scrollHint::first-letter{color:#007f58}.scrollHint{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{color:#398669}}
 .lead,.collection{background:var(--night);color:white;padding:var(--pad)}.lead h2,.projectCard h2,.study h1,.study h2{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1.06;letter-spacing:-.025em}.lead h2{font-size:clamp(40px,6.7vw,110px)}.lead .serif{font-size:clamp(33px,5.7vw,95px);line-height:1}.lead .mono{margin-bottom:12px;color:var(--mint)}
 .projectCard{background:#111412;border:1px solid #667069;padding:clamp(14px,2vw,32px);color:white;max-width:540px;margin:0 auto 2rem}.cardMeta{display:flex;justify-content:space-between;margin-bottom:12px}.diagram{display:block;width:100%;height:auto;aspect-ratio:480/146;object-fit:contain;background:#121714;border:1px solid #394b40}.category{color:var(--mint);margin:16px 0 5px}.projectCard h2{font-size:clamp(28px,3.6vw,65px)}.summary{margin:10px 0;color:#e3e5e2}.tech{color:#b7c4bc}.rail,.world,.wipe{display:none}
@@ -26,8 +26,8 @@ body{background:#090a0c;color:var(--ink)}
 .begin{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:15px;padding:12px 25px;min-height:44px;letter-spacing:.18em;border:1px solid #b3a0e5;background:linear-gradient(120deg,#51426b77,#17253688);color:#fff;box-shadow:0 0 20px #9875ff20,inset 0 0 15px #a69bfe0d;backdrop-filter:blur(12px)}
 .begin:hover,.begin:focus-visible{background:#47365f;border-color:#ddccff}.begin i{color:#b9a3ff;font-style:normal;font-size:12px;animation:wave 1.35s infinite alternate}
 @keyframes wave{to{transform:scaleY(.48);color:#75e3e9}}
-.story{z-index:1;background:transparent;outline:0}.story.waiting{display:none}.story.arrived{animation:arrive .6s ease-out both}
-@keyframes arrive{from{opacity:0}to{opacity:1}}
+html:has(.story){scrollbar-gutter:stable}
+.story{z-index:1;background:transparent;outline:0}.story.waiting{display:none}
 .lead,.collection,.frame,.enhanced,.study{background:transparent}
 .study{position:relative;z-index:1}
 .mark{border-color:#a855f7}.nameplate span:last-child{-webkit-text-stroke-color:#cfbfebbc}.projectCard{background:linear-gradient(130deg,#191725e8,#0b1217e8);border-color:#626177;box-shadow:0 16px 64px #02020566;backdrop-filter:blur(12px)}
@@ -35,7 +35,7 @@ body{background:#090a0c;color:var(--ink)}
 .closing .corner a{overflow-wrap:anywhere}
 @media(max-width:710px){.welcomeCopy{top:68%;gap:16px}.welcomeCopy p{max-width:23rem;min-height:2.2em}.corner{bottom:clamp(15px,3vh,36px)}}
 @media(max-height:540px){.welcomeCopy{top:auto;bottom:4%;gap:8px}.welcomeCopy p{min-height:1em}}
-@media(prefers-reduced-motion:reduce){.begin i,.story.arrived{animation:none}}
+@media(prefers-reduced-motion:reduce){.begin i{animation:none}}
 
 /* The introduction reserves separate areas for the sculpture and text. */
 .welcome{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:clamp(56px,9vh,90px) 7vw}

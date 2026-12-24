@@ -42,7 +42,8 @@ export default function Portfolio(){
   timeline.to(motion.current,{phase:3.6,duration:fast ? .15 : 3.6,ease:'none'},0)
    .to(intro.current.querySelector('.welcomeCopy'),{opacity:0,y:fast?0:12,duration:fast ? .1 : .52},0)
    .to(worldRef.current,{opacity:0,duration:fast ? .1 : .85},fast?0:2.75)
-   .call(()=>setLanding(true),[],fast?0:2.68);
+   .call(()=>setLanding(true),[],fast?0:2.68)
+   .fromTo(root.current,{opacity:0},{opacity:1,duration:fast?0:.6,ease:'power1.out'},fast?0:2.68);
  }
  useLayoutEffect(()=>{
   if(!entered)return;
